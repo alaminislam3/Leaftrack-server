@@ -31,6 +31,11 @@ async function run() {
       res.send(result);
     });
 
+    /* 2 */ app.get('/addplant', async(req,res)=> {
+      const result = await plants.find().toArray()
+      res.send(result)
+    })
+
     console.log(
       "Pinged your deployment. You successfully connected to MongoDB!"
     );
