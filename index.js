@@ -1,5 +1,5 @@
 require("dotenv").config();
-// ObjectId.isValid() 
+// ObjectId.isValid()
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const express = require("express");
 const app = express();
@@ -33,17 +33,24 @@ async function run() {
       res.send(result);
     });
 
-    /* 2 */ app.get('/addplant', async(req,res)=> {
-      const result = await plants.find().toArray()
-      res.send(result)
-    })
+    /* 2 */ app.get("/addplant", async (req, res) => {
+      const result = await plants.find().toArray();
+      res.send(result);
+    });
 
-    /* 3 */  app.get('/addplant/:id', async(req,res)=> {
-        const id = req.params.id
-        const query = {_id: new ObjectId(id)}
-        const result = await plants.findOne(query)
-        res.send(result)
-    })
+    /* 3 */ app.get("/addplant/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await plants.findOne(query);
+      res.send(result);
+    });
+    /* 3 */ app.get("/myplants/:email", async(req, res) => {
+      const email = req.params.email;
+      const query = { userEmail: email };
+      console.log(email); 
+      const result = await plants.find(query).toArray();
+      res.send(result);
+    });
 
     console.log(
       "Pinged your deployment. You successfully connected to MongoDB!"
