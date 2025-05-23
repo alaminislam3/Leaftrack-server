@@ -1,5 +1,6 @@
 require("dotenv").config();
-const { MongoClient, ServerApiVersion } = require("mongodb");
+// ObjectId.isValid() 
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const express = require("express");
 const app = express();
 const cors = require("cors");
@@ -20,6 +21,7 @@ const client = new MongoClient(uri, {
   },
 });
 
+// const { ObjectId } = require('mongodb');
 async function run() {
   try {
     const database = client.db("addPlant");
@@ -34,6 +36,13 @@ async function run() {
     /* 2 */ app.get('/addplant', async(req,res)=> {
       const result = await plants.find().toArray()
       res.send(result)
+    })
+
+    /* 3 */  app.get('/addplant/:id', async(req,res)=> {
+        const id = req.params.id
+        const query = {_id: new ObjectId(id)}
+        const result = await plants.findOne(query)
+        res.send(result)
     })
 
     console.log(
