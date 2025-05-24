@@ -1,5 +1,5 @@
 require("dotenv").config();
-// ObjectId.isValid()
+
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const express = require("express");
 const app = express();
