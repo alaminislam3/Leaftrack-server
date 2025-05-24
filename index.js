@@ -27,6 +27,36 @@ async function run() {
     const database = client.db("addPlant");
     const plants = database.collection("plants");
 
+    app.get("/plants/user/:email", async (req, res) => {
+      const email = req.params.email;
+      const result = await plants.find({ userEmail: email }).toArray();
+      res.send(result);
+    });
+
+   
+    
+    
+    app.put("/addplant/:id" , async(req,res)=> {
+      const id = req.params.id
+      const query = {_id: new ObjectId(id)}
+      const newData = req.body
+      const updateDoc = {
+        $set: newData
+    }
+    const result =  await plants.updateOne(query,updateDoc)
+    res.send(result)
+
+    })
+
+  
+
+    app.delete("/myplants/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await plants.deleteOne(query);
+      res.send(result);
+    });
+
     app.post("/addplant", async (req, res) => {
       const client = req.body;
       const result = await plants.insertOne(client);
@@ -44,10 +74,9 @@ async function run() {
       const result = await plants.findOne(query);
       res.send(result);
     });
-    /* 3 */ app.get("/myplants/:email", async(req, res) => {
+    /* 3 */ app.get("/myplants/:email", async (req, res) => {
       const email = req.params.email;
       const query = { userEmail: email };
-      console.log(email); 
       const result = await plants.find(query).toArray();
       res.send(result);
     });
